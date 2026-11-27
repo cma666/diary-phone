@@ -1,6 +1,6 @@
 // 手机写日记：写完立即加密，只把密文放进待发队列，再推到 GitHub 私有仓库的收件箱。
 // 本机存储里：令牌、未发出的密文、正在写的草稿（发出后清掉）。不保存任何已发出的明文。
-import { encryptEntry, randomHex } from "./crypto.js";
+import { encryptEntry, randomHex } from "./crypto.js?v=3";
 
 const CFG = window.DIARY_CONFIG;
 const $ = (id) => document.getElementById(id);
