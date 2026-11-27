@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://api.github.com; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none';">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="日记">
+<meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1a18" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>日记</title>
+<style>
+  :root { --bg: #f6f3ee; --panel: #fffdf9; --ink: #2b2723; --muted: #8a8279; --line: #e6dfd5; --accent: #c0663d; --bad: #c94a3a; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1b1a18; --panel: #24221f; --ink: #ece6dc; --muted: #8f877c; --line: #35322d; --accent: #d98a5f; --bad: #e0705f; }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.7 -apple-system, "PingFang SC", sans-serif; }
+  body { display: flex; flex-direction: column; height: 100dvh;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  header { display: flex; align-items: center; gap: 10px; padding: 10px 18px 4px; }
+  #date { font-weight: 600; letter-spacing: .03em; }
+  #date small { color: var(--muted); font-weight: 400; margin-left: 6px; }
+  .spacer { flex: 1; }
+  #queue { font-size: 13px; color: var(--muted); min-width: 1em; }
+  #queue.bad { color: var(--bad); }
+  .icon { border: 0; background: none; color: var(--muted); font-size: 20px; padding: 6px; cursor: pointer; }
+  #text { flex: 1; width: 100%; border: 0; outline: none; resize: none; background: transparent; color: var(--ink);
+    font: inherit; padding: 6px 18px 18px; }
+  footer { padding: 8px 18px 14px; display: flex; justify-content: flex-end; }
+  #send { width: 54px; height: 54px; border-radius: 50%; border: 0; background: var(--accent); color: #fff;
+    font-size: 24px; box-shadow: 0 2px 10px rgba(0,0,0,.15); transition: transform .15s, opacity .2s; }
+  #send:disabled { opacity: .3; }
+  #send:active { transform: scale(.92); }
+  #send.done { animation: pop .5s; }
+  @keyframes pop { 40% { transform: scale(1.15); } }
+  #setup { position: fixed; inset: 0; background: var(--bg); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 14px; padding: 24px; }
+  #setup input { width: min(340px, 100%); padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--ink); font-size: 15px; text-align: center; outline: none; }
+  #setup input:focus { border-color: var(--accent); }
+  #setup input.bad { border-color: var(--bad); animation: shake .36s; }
+  @keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+  #setup .row { display: flex; gap: 10px; }
+  #setup button { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 10px;
+    padding: 8px 18px; font-size: 15px; }
+  #setup button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+  <header>
+    <div id="date"></div>
+    <div class="spacer"></div>
+    <span id="queue"></span>
+    <button class="icon" id="gear" aria-label="设置">⚙︎</button>
+  </header>
+  <textarea id="text" autofocus spellcheck="false"></textarea>
+  <footer><button id="send" aria-label="保存" disabled>↑</button></footer>
+
+  <section id="setup" class="hidden">
+    <div style="font-size:40px">📔</div>
+    <input id="token" type="password" placeholder="GitHub 令牌" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div class="row">
+      <button id="cancel">取消</button>
+      <button id="saveToken" class="primary">好</button>
+    </div>
+  </section>
+
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
