@@ -46,6 +46,7 @@
   #setup input:focus { border-color: var(--accent); }
   #setup input.bad { border-color: var(--bad); animation: shake .36s; }
   @keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+  #tokenErr { color: var(--bad); font-size: 13px; min-height: 18px; margin-top: -6px; }
   #setup .row { display: flex; gap: 10px; }
   #setup button { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 10px;
     padding: 8px 18px; font-size: 15px; }
@@ -66,6 +67,7 @@
   <section id="setup" class="hidden">
     <div style="font-size:40px">📔</div>
     <input id="token" type="password" placeholder="GitHub 令牌" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div id="tokenErr"></div>
     <div class="row">
       <button id="cancel">取消</button>
       <button id="saveToken" class="primary">好</button>

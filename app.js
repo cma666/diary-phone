@@ -83,7 +83,7 @@ function openSetup() {
 }
 $("gear").addEventListener("click", openSetup);
 $("cancel").addEventListener("click", () => { $("setup").classList.add("hidden"); $("text").focus(); });
-$("token").addEventListener("input", () => $("token").classList.remove("bad"));
+$("token").addEventListener("input", () => { $("token").classList.remove("bad"); $("tokenErr").textContent = ""; });
 $("saveToken").addEventListener("click", async () => {
   const t = $("token").value.trim();
   if (!t) return;
@@ -92,8 +92,13 @@ $("saveToken").addEventListener("click", async () => {
   }).catch(() => null);
   if (!r || !r.ok) {
     void $("token").offsetWidth; $("token").classList.add("bad");
+    $("tokenErr").textContent = !r ? "连不上 GitHub"
+      : r.status === 401 ? "令牌不对或已过期"
+      : r.status === 404 ? `令牌看不到 ${CFG.repo}`
+      : `GitHub 返回 ${r.status}`;
     return;
   }
+  $("tokenErr").textContent = "";
   store.setItem("token", t);
   $("setup").classList.add("hidden");
   $("text").focus();

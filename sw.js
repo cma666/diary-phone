@@ -1,5 +1,5 @@
 // 离线也能打开页面写日记；改了页面就把 VERSION 加一。不缓存任何 GitHub API 请求。
-const VERSION = "v1";
+const VERSION = "v2";
 const FILES = ["./", "index.html", "app.js", "crypto.js", "config.js", "manifest.webmanifest", "icon-180.png", "icon-512.png"];
 
 self.addEventListener("install", (e) => {
